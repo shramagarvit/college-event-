@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technovation 2025 - College Event Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s;
+        }
+
+        .btn {
+            background: white;
+            color: #667eea;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section */
+        .section {
+            padding: 60px 20px;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        /* Events Grid */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .event-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .event-card p {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .event-card .btn {
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        /* Form */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+        }
+
+        /* Admin Table */
+        .admin-table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .admin-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .admin-table th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .admin-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #667eea;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert.active {
+            display: block;
+            animation: fadeInDown 0.5s;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .contact-info h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+            display: none;
+        }
+
+        .spinner.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Technovation 2025</div>
+            <ul>
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('events')">Events</a></li>
+                <li><a href="#" onclick="showPage('register')">Register</a></li>
+                <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                <li><a href="#" onclick="showPage('admin')">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <div class="hero">
+            <h1>Welcome to Technovation 2025</h1>
+            <p>India's Premier College Tech Fest - March 15-17, 2025</p>
+            <a href="#" class="btn" onclick="showPage('events')">Explore Events</a>
+        </div>
+        <div class="section">
+            <div class="container">
+                <h2>About Our College</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: #666;">
+                    Welcome to the biggest technical fest of the year! Our college brings together thousands of students, 
+                    innovators, and tech enthusiasts for three days of competitions, workshops, and networking. 
+                    Join us for an unforgettable experience featuring hackathons, coding contests, cultural events, and much more.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Page -->
+    <div id="events-page" class="page hidden">
+        <div class="hero" style="padding: 60px 20px;">
+            <h1>Our Events</h1>
+            <p>Choose your adventure and register now!</p>
+        </div>
+        <div class="section">
+            <div class="container">
+                <div class="events-grid" id="eventsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page hidden">
+        <div class="hero" style="padding: 60px 20px;">
+            <h1>Event Registration</h1>
+            <p>Fill in your details to register</p>
+        </div>
+        <div class="section">
+            <div class="container">
+                <div class="form-container">
+                    <div id="registerAlert" class="alert"></div>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rollNumber">Roll Number *</label>
+                            <input type="text" id="rollNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department *</label>
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Civil">Civil</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="IT">Information Technology</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventName">Event *</label>
+                            <select id="eventName" required>
+                                <option value="">Select Event</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Register Now</button>
+                    </form>
+                    <div class="spinner" id="registerSpinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="gallery-page" class="page hidden">
+        <div class="hero" style="padding: 60px 20px;">
+            <h1>Event Gallery</h1>
+            <p>Memories from previous editions</p>
+        </div>
+        <div class="section">
+            <div class="container">
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightboxImg" src="" alt="Gallery Image">
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page hidden">
+        <div class="hero" style="padding: 60px 20px;">
+            <h1>Contact Us</h1>
+            <p>Get in touch with our team</p>
+        </div>
+        <div class="section">
+            <div class="container">
+                <div class="contact-info">
+                    <h3>📍 College Address</h3>
+                    <p>Technovation Institute of Technology</p>
+                    <p>123 College Road, Tech City, State - 560001</p>
+                    
+                    <h3 style="margin-top: 2rem;">📧 Email</h3>
+                    <p>info@technovation2025.edu</p>
+                    <p>events@technovation2025.edu</p>
+                    
+                    <h3 style="margin-top: 2rem;">📞 Phone</h3>
+                    <p>+91 9876543210</p>
+                    <p>+91 9876543211</p>
+                </div>
+
+                <div class="form-container">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Send us a message</h3>
+                    <div id="contactAlert" class="alert"></div>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Name *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email *</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="admin-page" class="page hidden">
+        <div class="hero" style="padding: 60px 20px;">
+            <h1>Admin Dashboard</h1>
+            <p>View all registrations</p>
+        </div>
+        <div class="section">
+            <div class="container">
+                <div class="spinner" id="adminSpinner"></div>
+                <div class="admin-table" id="adminTableContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Technovation - All Rights Reserved</p>
+            <div class="social-icons">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="LinkedIn">💼</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        // ============================================
+        // FIREBASE CONFIGURATION
+        // ============================================
+        // To use this project with Firebase:
+        // 1. Go to https://console.firebase.google.com/
+        // 2. Create a new project or use existing one
+        // 3. Go to Project Settings > General > Your apps
+        // 4. Click "Web" icon to add web app
+        // 5. Copy the firebaseConfig object and replace below
+        // 6. Enable Realtime Database in Firebase Console
+        // 7. Set database rules to allow read/write (for development)
+        
+        // Firebase config - REPLACE WITH YOUR CONFIG
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT.firebaseio.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Sample events data
+        const events = [
+            {
+                id: 1,
+                name: "Hackathon 2025",
+                date: "March 15, 2025",
+                venue: "Main Auditorium",
+                description: "24-hour coding marathon"
+            },
+            {
+                id: 2,
+                name: "Coding Contest",
+                date: "March 16, 2025",
+                venue: "Computer Lab A",
+                description: "Competitive programming challenge"
+            },
+            {
+                id: 3,
+                name: "Dance Night",
+                date: "March 16, 2025",
+                venue: "Open Ground",
+                description: "Cultural dance performances"
+            },
+            {
+                id: 4,
+                name: "Sports Meet",
+                date: "March 17, 2025",
+                venue: "Sports Complex",
+                description: "Inter-college sports competition"
+            },
+            {
+                id: 5,
+                name: "Tech Talk",
+                date: "March 15, 2025",
+                venue: "Seminar Hall",
+                description: "Industry expert sessions"
+            },
+            {
+                id: 6,
+                name: "Gaming Arena",
+                date: "March 15-17, 2025",
+                venue: "Gaming Zone",
+                description: "E-sports tournament"
+            }
+        ];
+
+        // Sample gallery images
+        const galleryImages = [
+            "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400",
+            "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400",
+            "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400",
+            "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400",
+            "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400",
+            "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=400"
+        ];
+
+        // ============================================
+        // PAGE NAVIGATION
+        // ============================================
+        window.showPage = function(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageName + '-page').classList.remove('hidden');
+            
+            if (pageName === 'events') {
+                renderEvents();
+            } else if (pageName === 'gallery') {
+                renderGallery();
+            } else if (pageName === 'admin') {
+                loadAdminData();
+            } else if (pageName === 'register') {
+                populateEventDropdown();
+            }
+        };
+
+        // ============================================
+        // EVENTS PAGE
+        // ============================================
+        function renderEvents() {
+            const grid = document.getElementById('eventsGrid');
+            grid.innerHTML = events.map(event => `
+                <div class="event-card">
+                    <h3>${event.name}</h3>
+                    <p><strong>📅 Date:</strong> ${event.date}</p>
+                    <p><strong>📍 Venue:</strong> ${event.venue}</p>
+                    <p>${event.description}</p>
+                    <button class="btn" onclick="registerForEvent('${event.name}')">Register Now</button>
+                </div>
+            `).join('');
+        }
+
+        window.registerForEvent = function(eventName) {
+            showPage('register');
+            document.getElementById('eventName').value = eventName;
+        };
+
+        // ============================================
+        // REGISTRATION FORM
+        // ============================================
+        function populateEventDropdown() {
+            const select = document.getElementById('eventName');
+            const currentValue = select.value;
+            select.innerHTML = '<option value="">Select Event</option>' + 
+                events.map(e => `<option value="${e.name}">${e.name}</option>`).join('');
+            if (currentValue) {
+                select.value = currentValue;
+            }
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const spinner = document.getElementById('registerSpinner');
+            const alert = document.getElementById('registerAlert');
+            
+            spinner.classList.add('active');
+            alert.classList.remove('active');
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                rollNumber: document.getElementById('rollNumber').value,
+                email: document.getElementById('email').value,
+                department: document.getElementById('department').value,
+                eventName: document.getElementById('eventName').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                // Store in memory (replace with Firebase in production)
+                const registrations = JSON.parse(localStorage.getItem('registrations') || '[]');
+                registrations.push(formData);
+                localStorage.setItem('registrations', JSON.stringify(registrations));
+                
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                spinner.classList.remove('active');
+                alert.className = 'alert success active';
+                alert.textContent = '✓ Registration successful! Thank you for registering.';
+                
+                document.getElementById('registerForm').reset();
+                
+                setTimeout(() => {
+                    alert.classList.remove('active');
+                }, 3000);
+                
+            } catch (error) {
+                spinner.classList.remove('active');
+                alert.className = 'alert error active';
+                alert.textContent = '✗ Registration failed. Please try again.';
+            }
+        });
+
+        // ============================================
+        // GALLERY
+        // ============================================
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = galleryImages.map((img, index) => `
+                <div class="gallery-item" onclick="openLightbox('${img}')">
+                    <img src="${img}" alt="Event ${index + 1}">
+                </div>
+            `).join('');
+        }
+
+        window.openLightbox = function(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        };
+
+        window.closeLightbox = function() {
+            document.getElementById('lightbox').classList.remove('active');
+        };
+
+        // ============================================
+        // CONTACT FORM
+        // ============================================
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const alert = document.getElementById('contactAlert');
+            
+            const formData = {
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                // Store in memory (replace with Firebase/Formspree in production)
+                const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+                messages.push(formData);
+                localStorage.setItem('messages', JSON.stringify(messages));
+                
+                alert.className = 'alert success active';
+                alert.textContent = '✓ Message sent successfully! We will get back to you soon.';
+                
+                document.getElementById('contactForm').reset();
+                
+                setTimeout(() => {
+                    alert.classList.remove('active');
+                }, 3000);
+                
+            } catch (error) {
+                alert.className = 'alert error active';
+                alert.textContent = '✗ Failed to send message. Please try again.';
+            }
+        });
+
+        // ============================================
+        // ADMIN PAGE
+        // ============================================
+        function loadAdminData() {
+            const spinner = document.getElementById('adminSpinner');
+            const container = document.getElementById('adminTableContainer');
+            
+            spinner.classList.add('active');
+            
+            setTimeout(() => {
+                const registrations = JSON.parse(localStorage.getItem('registrations') || '[]');
+                
+                if (registrations.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">No registrations yet.</p>';
+                } else {
+                    container.innerHTML = `
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Roll Number</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Event</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${registrations.map(reg => `
+                                    <tr>
+                                        <td>${reg.name}</td>
+                                        <td>${reg.rollNumber}</td>
+                                        <td>${reg.email}</td>
+                                        <td>${reg.department}</td>
+                                        <td>${reg.eventName}</td>
+                                        <td>${new Date(reg.timestamp).toLocaleDateString()}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                }
+                
+                spinner.classList.remove('active');
+            }, 500);
+        }
+
+        // Initialize
+        renderEvents();
+        populateEventDropdown();
+    </script>
+</body>
+</html>
